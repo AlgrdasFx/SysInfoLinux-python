@@ -1,0 +1,18 @@
+########################################
+Målet var først å lage et enkelt Python-skript på en bærbar PC som i det minste kunne skrive ut «hello world», og deretter laste det opp til et GitHub-repository ved hjelp av GitHub-kommandolinjen. Denne gangen bestemte jeg meg imidlertid for å ta en litt annen tilnærming: å skrive et mer komplett skript direkte på en Raspberry Pi som kjører Linux Ubuntu. I stedet for bare en «hello world», laget jeg et skript som – når det kjøres fra terminalen – viser ut all nødvendig systeminformasjon (og mer). Til slutt blir skriptet lastet opp til GitHub.
+
+Løsningen på dette problemet var enkel, og nå skal jeg forklare deg steg for steg hvordan jeg gikk frem. Først opprettet jeg en ny Python-fil i terminalen ved hjelp av kommandoen nano systeminfo.py. Deretter importerte jeg de nødvendige bibliotekene: psutil for systemressurser, platform for informasjon om operativsystem og maskinvare, datetime for tid og oppetid, samt socket for nettverk.
+
+Etter dette definerte jeg flere funksjoner – hver med sitt eget ansvarsområde. Funksjonen get_system_info() henter ut informasjon om operativsystem, versjon, maskintype og prosessor. Funksjonen get_uptime() regner ut hvor lenge systemet har vært i gang siden oppstart. For å lese av CPU-temperaturen brukte jeg get_cpu_temp(), som henter informasjon fra sensorer dersom de er tilgjengelige.
+
+Videre laget jeg get_memory(), som viser hvor mye minne som totalt finnes i maskinen, hvor mye som er brukt, og hvor mye som er ledig. Funksjonen get_disk() gir en tilsvarende oversikt over diskplassen – total, brukt og ledig kapasitet. Med get_network() henter jeg ut IP-adresser fra tilgjengelige nettverksgrensesnitt, samt hvor mye data som er sendt og mottatt. Til slutt sørger get_datetime() for at systemets dato og klokkeslett skrives ut i riktig format.
+
+Når alle funksjonene var skrevet, la jeg dem inn i hovedblokken (if __name__ == "__main__":) slik at de kjøres i riktig rekkefølge. Mellom hver del satte jeg inn linjer med print("-------------------------") og fargekoder, slik at informasjonen fremstår tydelig og lett å lese. Nederst la jeg inn en liten signaturtekst: Made by: AlgirdasFx.
+
+Deretter lagret jeg filen med tastekombinasjonen Ctrl + O, avsluttet nano med Ctrl + X, og kjørte skriptet med kommandoen python3 system_info.py. Da fikk jeg en full oversikt over systemet direkte i terminalen, med grønn, blå og hvit tekst som markerer de ulike seksjonene.
+
+Bonus: På enkelte systemer kan ikke CPU-temperaturen hentes fordi sensorene ikke er tilgjengelige. I mitt tilfelle fungerte dette på Linux, men på Windows kan resultatet være “Not available”. Nettverksdelen kan også vise andre navn på grensesnittene enn lo og wlan0, siden dette varierer fra system til system.
+
+Løsningen fungerte fordi jeg delte opp problemet i små funksjoner, der hver funksjon har ansvar for en bestemt del av informasjonen. Dette gjør koden ryddig og enkel å utvide senere dersom man ønsker å legge til flere funksjoner. Bruken av psutil gir et kraftig og plattformuavhengig verktøy for å hente ut systemdata, og i kombinasjon med platform, datetime og socket gir skriptet et helhetlig bilde av systemets tilstand. Resultatet er et lite, men nyttig verktøy for å overvåke maskinen direkte i terminalen.
+
+En mulig hindring kan være at biblioteket psutil ikke er installert. I så fall må man først kjøre pip install psutil før skriptet kan brukes. Ellers fungerte alt som forventet, og jeg kunne hente ut komplett systeminformasjon med bare én kommando.
